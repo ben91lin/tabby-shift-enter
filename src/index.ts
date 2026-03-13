@@ -154,6 +154,7 @@ export class BackslashNewlineHandler {
 
     private processEscapeSequences(text: string): string {
         return text
+            .replace(/\\e/g, '\x1b')       // Esc
             .replace(/\\n/g, '\n')       // 換行符
             .replace(/\\t/g, '\t')       // Tab 字元
             .replace(/\\r/g, '\r')       // 回車符
